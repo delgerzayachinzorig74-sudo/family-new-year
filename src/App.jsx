@@ -1,4 +1,3 @@
-
 import { supabase } from './supabase'
 import { useState, useEffect, useCallback } from 'react'
 import PrivateLetters from './PrivateLetters'
@@ -362,6 +361,7 @@ function Greetings({ userId, profile, onClose }) {
                 className="greeting-card"
                 key={item.id}
               >
+
                 <div className="greeting-header">
 
                   <div className="greeting-avatar">
@@ -441,6 +441,11 @@ function App() {
   const [profileError, setProfileError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  const [isRecovering, setIsRecovering] = useState(false)
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [resetMessage, setResetMessage] = useState('')
+
   // Шинэ жилийн тоолуур
   useEffect(() => {
     const timer = setInterval(() => {
@@ -457,9 +462,20 @@ function App() {
         setSession(newSession)
         setAuthReady(true)
 
+        if (event === 'PASSWORD_RECOVERY' && newSession) {
+          setIsRecovering(true)
+          setNewPassword('')
+          setConfirmPassword('')
+          setError('')
+          setResetMessage('')
+          setSelected('Шинэ нууц үг')
+          return
+        }
+
         if (!newSession) {
           setProfile(null)
           setSelected(null)
+          setIsRecovering(false)
         }
       })
 
@@ -476,6 +492,8 @@ function App() {
 
   // Хэрэглэгчийн профайл
   useEffect(() => {
+    if (isRecovering) return
+
     let active = true
 
     setProfile(null)
@@ -535,7 +553,7 @@ function App() {
     return () => {
       active = false
     }
-  }, [userId])
+  }, [userId, isRecovering])
 
   // Урилга баталгаажсаны дараа профайл шинэчлэх
   async function refreshProfile() {
@@ -567,7 +585,7 @@ function App() {
 
   // Цонх нээлттэй үед арын хэсгийг гүйлгэхгүй
   useEffect(() => {
-    if (!selected) return
+    if (!selected && !isRecovering) return
 
     const previous = document.body.style.overflow
 
@@ -576,7 +594,7 @@ function App() {
     return () => {
       document.body.style.overflow = previous
     }
-  }, [selected])
+  }, [selected, isRecovering])
 
   // Нэвтрэх
   async function handleLogin(e) {
@@ -619,6 +637,122 @@ function App() {
     }
   }
 
+  // Нууц үг сэргээх цонх нээх
+  function openForgotPassword() {
+    setError('')
+    setResetMessage('')
+    setPassword('')
+    setSelected('Нууц үг сэргээх')
+  }
+
+  // Нууц үг сэргээх холбоос илгээх
+  async function handleResetPassword(e) {
+    e.preventDefault()
+
+    setError('')
+    setResetMessage('')
+    setLoading(true)
+
+    try {
+      const { error } =
+        await supabase.auth.resetPasswordForEmail(
+          email.trim(),
+          {
+            redirectTo:
+              window.location.origin + '/?recovery=1'
+          }
+        )
+
+      if (error) throw error
+
+      setResetMessage(
+        'Хэрэв бүртгэлтэй имэйл бол нууц үг сэргээх холбоос илгээгдэнэ. Имэйлээ шалгана уу.'
+      )
+
+    } catch (err) {
+      console.error('Password reset error:', err)
+
+      setError(
+        'Холбоос илгээж чадсангүй. Түр хүлээгээд дахин оролдоно уу.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Шинэ нууц үг хадгалах
+  async function handleUpdatePassword(e) {
+    e.preventDefault()
+
+    setError('')
+    setResetMessage('')
+
+    if (!isRecovering || !session) {
+      setError('Сэргээх холбоос хүчингүй байна.')
+      return
+    }
+
+    if (newPassword.length < 8) {
+      setError(
+        'Нууц үг хамгийн багадаа 8 тэмдэгттэй байна.'
+      )
+      return
+    }
+
+    if (newPassword !== confirmPassword) {
+      setError('Нууц үг хоорондоо тохирохгүй байна.')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const { error } =
+        await supabase.auth.updateUser({
+          password: newPassword
+        })
+
+      if (error) throw error
+
+      const { error: logoutError } =
+        await supabase.auth.signOut()
+
+      if (logoutError) {
+        setError(
+          'Нууц үг шинэчлэгдсэн боловч гарах үйлдэл амжилтгүй боллоо.'
+        )
+        return
+      }
+
+      setNewPassword('')
+      setConfirmPassword('')
+      setPassword('')
+      setEmail('')
+      setIsRecovering(false)
+
+      window.history.replaceState(
+        {},
+        '',
+        window.location.pathname
+      )
+
+      setSelected('Нэвтрэх')
+
+      setResetMessage(
+        'Нууц үг амжилттай шинэчлэгдлээ. Шинэ нууц үгээрээ нэвтэрнэ үү.'
+      )
+
+    } catch (err) {
+      console.error('Update password error:', err)
+
+      setError(
+        'Нууц үг шинэчилж чадсангүй. Холбоос болон нууц үгээ шалгана уу.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
   // Гарах
   async function handleLogout() {
     const { error } = await supabase.auth.signOut()
@@ -634,25 +768,34 @@ function App() {
   }
 
   function openLogin() {
+    if (isRecovering) return
+
     setError('')
+    setResetMessage('')
     setPassword('')
     setSelected('Нэвтрэх')
   }
 
   function openRegister() {
+    if (isRecovering) return
+
     setError('')
+    setResetMessage('')
     setPassword('')
     setSelected('Бүртгүүлэх')
   }
 
   function closeModal() {
+    if (isRecovering) return
+
     setSelected(null)
     setPassword('')
     setError('')
+    setResetMessage('')
   }
 
   function openFeature(title) {
-    if (!authReady) return
+    if (!authReady || isRecovering) return
 
     if (!session) {
       openLogin()
@@ -668,6 +811,10 @@ function App() {
 
     setSelected(title)
   }
+
+  const activeModal = isRecovering
+    ? 'Шинэ нууц үг'
+    : selected
 
   return (
     <div className="app">
@@ -825,35 +972,35 @@ function App() {
         </section>
       </main>
 
-      {selected && (
+      {(selected || isRecovering) && (
         <div className="modal-overlay">
           <div
             className={`modal ${
-              selected === 'Мэндчилгээ' ||
-              selected === 'Нууц захидал' ||
-              selected === 'Дурсамжийн цомог' ||
-              selected === 'Хүслийн гацуур'
+              activeModal === 'Мэндчилгээ' ||
+              activeModal === 'Нууц захидал' ||
+              activeModal === 'Дурсамжийн цомог' ||
+              activeModal === 'Хүслийн гацуур'
                 ? 'greetings-modal'
                 : ''
             }`}
             role="dialog"
             aria-modal="true"
-            aria-label={selected}
+            aria-label={activeModal}
           >
 
             <h2>
-              {selected === 'Мэндчилгээ'
+              {activeModal === 'Мэндчилгээ'
                 ? '💌 Гэр бүлийн мэндчилгээ'
-                : selected === 'Нууц захидал'
+                : activeModal === 'Нууц захидал'
                   ? '🔐 Нууц захидал'
-                  : selected === 'Дурсамжийн цомог'
+                  : activeModal === 'Дурсамжийн цомог'
                     ? '📸 Дурсамжийн цомог'
-                    : selected === 'Хүслийн гацуур'
+                    : activeModal === 'Хүслийн гацуур'
                       ? '🎄 Хүслийн гацуур'
-                      : selected}
+                      : activeModal}
             </h2>
 
-            {selected === 'Нэвтрэх' ? (
+            {activeModal === 'Нэвтрэх' ? (
               <form
                 className="login-form"
                 onSubmit={handleLogin}
@@ -897,6 +1044,12 @@ function App() {
                   </p>
                 )}
 
+                {resetMessage && (
+                  <p className="success-message" role="status">
+                    {resetMessage}
+                  </p>
+                )}
+
                 <button
                   className="login-submit"
                   type="submit"
@@ -905,6 +1058,15 @@ function App() {
                   {loading
                     ? 'Нэвтэрч байна...'
                     : 'Нэвтрэх'}
+                </button>
+
+                <button
+                  type="button"
+                  className="register-back"
+                  onClick={openForgotPassword}
+                  disabled={loading}
+                >
+                  Нууц үгээ мартсан уу?
                 </button>
 
                 <button
@@ -925,7 +1087,141 @@ function App() {
                 </button>
               </form>
 
-            ) : selected === 'Бүртгүүлэх' && !session ? (
+            ) : activeModal === 'Нууц үг сэргээх' ? (
+
+              <form
+                className="login-form"
+                onSubmit={handleResetPassword}
+              >
+                <p>
+                  Бүртгэлтэй имэйл хаягаа оруулна уу.
+                  Нууц үг сэргээх холбоос илгээнэ.
+                </p>
+
+                <label htmlFor="reset-email">
+                  Имэйл хаяг
+                </label>
+
+                <input
+                  id="reset-email"
+                  type="email"
+                  placeholder="Имэйл хаягаа оруулна уу"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  autoComplete="email"
+                  required
+                />
+
+                {error && (
+                  <p className="login-error" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                {resetMessage && (
+                  <p className="success-message" role="status">
+                    {resetMessage}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="login-submit"
+                  disabled={loading}
+                >
+                  {loading
+                    ? 'Илгээж байна...'
+                    : 'Сэргээх холбоос илгээх'}
+                </button>
+
+                <button
+                  type="button"
+                  className="register-back"
+                  onClick={openLogin}
+                  disabled={loading}
+                >
+                  ← Нэвтрэх хэсэг рүү буцах
+                </button>
+
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  disabled={loading}
+                >
+                  Хаах
+                </button>
+              </form>
+
+            ) : activeModal === 'Шинэ нууц үг'
+                && isRecovering && session ? (
+
+              <form
+                className="login-form"
+                onSubmit={handleUpdatePassword}
+              >
+                <p>
+                  Шинэ нууц үгээ оруулна уу.
+                  Хамгийн багадаа 8 тэмдэгттэй байна.
+                </p>
+
+                <label htmlFor="new-password">
+                  Шинэ нууц үг
+                </label>
+
+                <input
+                  id="new-password"
+                  type="password"
+                  placeholder="Шинэ нууц үг"
+                  value={newPassword}
+                  onChange={e => setNewPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                />
+
+                <label htmlFor="confirm-password">
+                  Нууц үг давтах
+                </label>
+
+                <input
+                  id="confirm-password"
+                  type="password"
+                  placeholder="Нууц үгээ дахин оруулна уу"
+                  value={confirmPassword}
+                  onChange={e =>
+                    setConfirmPassword(e.target.value)
+                  }
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                />
+
+                {error && (
+                  <p className="login-error" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="login-submit"
+                  disabled={loading}
+                >
+                  {loading
+                    ? 'Хадгалж байна...'
+                    : 'Шинэ нууц үг хадгалах'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={loading}
+                >
+                  Цуцлах
+                </button>
+              </form>
+
+            ) : activeModal === 'Бүртгүүлэх' && !session ? (
 
               <Register
                 session={null}
@@ -933,7 +1229,7 @@ function App() {
                 onClose={closeModal}
               />
 
-            ) : selected === 'Гэр бүлдээ нэгдэх'
+            ) : activeModal === 'Гэр бүлдээ нэгдэх'
                 && session && !isMember ? (
 
               <Register
@@ -944,7 +1240,7 @@ function App() {
                 onClose={closeModal}
               />
 
-            ) : selected === 'Мэндчилгээ' && isMember ? (
+            ) : activeModal === 'Мэндчилгээ' && isMember ? (
 
               <Greetings
                 key={userId}
@@ -953,7 +1249,7 @@ function App() {
                 onClose={closeModal}
               />
 
-            ) : selected === 'Нууц захидал' && isMember ? (
+            ) : activeModal === 'Нууц захидал' && isMember ? (
 
               <PrivateLetters
                 key={userId}
@@ -962,7 +1258,7 @@ function App() {
                 onClose={closeModal}
               />
 
-            ) : selected === 'Дурсамжийн цомог' && isMember ? (
+            ) : activeModal === 'Дурсамжийн цомог' && isMember ? (
 
               <MemoryAlbum
                 key={userId}
@@ -970,7 +1266,7 @@ function App() {
                 onClose={closeModal}
               />
 
-            ) : selected === 'Хүслийн гацуур' && isMember ? (
+            ) : activeModal === 'Хүслийн гацуур' && isMember ? (
 
               <WishTree
                 key={userId}
