@@ -1,0 +1,283 @@
+
+.private-letters {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  color: #f5e8c8;
+}
+
+.letter-intro {
+  text-align: center;
+  color: #c9d6cd;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.letter-privacy {
+  background: rgba(212, 175, 55, 0.07);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 22px;
+  color: #e8cc89;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.letter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.letter-form label {
+  color: #efcf88;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.letter-form select,
+.letter-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 14px;
+  color: #fff1d4;
+  font: inherit;
+  outline: none;
+}
+
+.letter-form select option {
+  background: #143b2e;
+  color: #f5e8c8;
+}
+
+.letter-form textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.letter-form textarea::placeholder {
+  color: #9baea3;
+}
+
+.letter-form select:focus,
+.letter-form textarea:focus {
+  border-color: #e8c477;
+}
+
+.letter-character-count {
+  text-align: right;
+  font-size: 13px;
+  color: #a8c0b2;
+}
+
+.private-letters .letter-send {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #f2d694, #b9954d);
+  color: #123b2c;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.private-letters button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.letter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.letter-heading h3 {
+  margin: 0;
+  color: #efcf88;
+  font-size: 23px;
+  font-family: Georgia, serif;
+}
+
+.private-letters .letter-refresh {
+  border: 1px solid #c6a35d;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  color: #efcf88;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.letter-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.private-letters .letter-tabs button {
+  flex: 1;
+  padding: 12px 8px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 30px;
+  background: transparent;
+  color: #d6c59d;
+  cursor: pointer;
+}
+
+.private-letters .letter-tabs button.active {
+  background: #d8b76e;
+  border-color: #d8b76e;
+  color: #123b2c;
+  font-weight: 700;
+}
+
+.letter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.letter-card {
+  padding: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.letter-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.letter-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f2d694, #b9954d);
+  color: #123b2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.letter-author {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.letter-author strong {
+  color: #efcf88;
+  overflow-wrap: anywhere;
+}
+
+.letter-author span {
+  font-size: 12px;
+  color: #a8c0b2;
+}
+
+.private-letters .letter-delete {
+  background: transparent;
+  border: none;
+  padding: 5px;
+  color: #f4a0a0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.letter-content {
+  margin: 22px 0;
+  color: #fff1d4;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.letter-seal {
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  padding-top: 12px;
+  color: #c6b17d;
+  font-size: 12px;
+}
+
+.letter-empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: #b4c7bb;
+}
+
+.letter-empty span {
+  display: block;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.letter-empty h3 {
+  color: #efcf88;
+  font-size: 17px;
+}
+
+.letter-empty p {
+  font-size: 14px;
+}
+
+.private-letters .letter-close {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid #d8b76e;
+  border-radius: 40px;
+  background: transparent;
+  color: #efcf88;
+  cursor: pointer;
+}
+
+.private-letters .letter-close:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+@media (max-width: 600px) {
+  .letter-form {
+    padding: 14px;
+  }
+
+  .letter-card {
+    padding: 14px;
+  }
+
+  .letter-heading h3 {
+    font-size: 20px;
+  }
+
+  .letter-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .letter-author strong {
+    font-size: 13px;
+  }
+}

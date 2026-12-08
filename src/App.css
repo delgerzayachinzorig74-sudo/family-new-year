@@ -1,0 +1,698 @@
+
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  color: #f7e9cc;
+  background:
+    radial-gradient(ellipse at 50% 20%, #245943, transparent 55%),
+    linear-gradient(160deg, #0b3025, #041810);
+}
+
+.navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 6%;
+  border-bottom: 1px solid #d9ba7030;
+}
+
+.logo {
+  color: #e6c985;
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+.navbar button,
+.modal button {
+  border: 1px solid #d9ba70;
+  color: #e6c985;
+  background: transparent;
+  padding: 10px 22px;
+  border-radius: 30px;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+  padding: 55px 20px 75px;
+}
+
+.tree {
+  font-size: 100px;
+  filter: drop-shadow(0 0 30px #e5bc6655);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+.eyebrow {
+  color: #d9ba70;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin: 25px 0;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 7vw, 76px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.year {
+  font-family: Georgia, serif;
+  font-size: clamp(85px, 15vw, 150px);
+  color: #e6c985;
+  line-height: 1.2;
+  text-shadow: 0 0 45px #e6c98535;
+}
+
+.subtitle {
+  color: #d2ded4;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.countdown-title {
+  margin-top: 35px;
+  color: #d9ba70;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto 35px;
+}
+
+.time-box {
+  width: 95px;
+  padding: 18px 8px;
+  border: 1px solid #d9ba7050;
+  border-radius: 14px;
+  background: #ffffff08;
+  backdrop-filter: blur(5px);
+}
+
+.time-box strong {
+  display: block;
+  color: #f3d89a;
+  font-size: clamp(25px, 5vw, 38px);
+  font-family: Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-box span {
+  font-size: 12px;
+  color: #bfcfc5;
+}
+
+.primary-button {
+  border: none;
+  padding: 17px 32px;
+  background: linear-gradient(135deg, #f5dda1, #bd9347);
+  color: #123b2d;
+  font-weight: 700;
+  border-radius: 40px;
+  box-shadow: 0 5px 30px #d9ba7025;
+  transition: transform 0.3s;
+}
+
+.primary-button:hover {
+  transform: translateY(-4px);
+}
+
+.features {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 24px 80px;
+  text-align: center;
+}
+
+.features h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 38px);
+  font-weight: 400;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.feature-card {
+  color: #f7e9cc;
+  padding: 35px 20px;
+  background: #ffffff06;
+  border: 1px solid #d9ba7035;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #d9ba70;
+  background: #ffffff10;
+}
+
+.feature-icon {
+  font-size: 42px;
+}
+
+.feature-card h3 {
+  color: #e6c985;
+  font-size: 20px;
+}
+
+.feature-card p {
+  color: #bdcfc4;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.snow span {
+  position: absolute;
+  top: -40px;
+  color: white;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translateY(-40px) rotate(0deg);
+  }
+  to {
+    transform: translate(70px, 110vh) rotate(360deg);
+  }
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 15px #e5bc6633);
+  }
+  to {
+    filter: drop-shadow(0 0 45px #e5bc6688);
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+.modal {
+  width: min(100%, 400px);
+  padding: 30px;
+  background: #123b2d;
+  border: 1px solid #d9ba70;
+  border-radius: 20px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #d9ba7030;
+  color: #d9ba70;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 500px) {
+  .hero {
+    padding-top: 35px;
+  }
+
+  .countdown {
+    gap: 6px;
+  }
+
+  .time-box {
+    width: 72px;
+    padding: 14px 4px;
+  }
+
+  .feature-grid {
+    gap: 12px;
+  }
+
+  .feature-card {
+    padding: 22px 12px;
+  }
+
+  .feature-card h3 {
+    font-size: 16px;
+  }
+
+  .logo {
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+
+  .tree {
+    animation: none;
+  }
+}
+/* Login form */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+}
+
+.login-form p {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.login-form label {
+  color: #e9cf8d;
+  font-size: 14px;
+}
+
+.login-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid rgba(233, 207, 141, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff8e7;
+  font-size: 15px;
+  outline: none;
+}
+
+.login-form input:focus {
+  border-color: #e9cf8d;
+}
+
+.login-form input::placeholder {
+  color: #a3b8ae;
+}
+
+.login-form .login-submit {
+  background: #e9cf8d;
+  color: #10392c;
+  font-weight: 600;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.login-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-error {
+  color: #ffaaaa;
+  font-size: 14px;
+  text-align: center;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #e9cf8d;
+  flex-wrap: wrap;
+}
+
+.welcome-message {
+  color: #e9cf8d;
+  font-size: 20px;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .user-menu {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .modal {
+    width: 90%;
+    max-width: 450px;
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+/* ========================================
+   FAMILY GREETINGS
+   ======================================== */
+
+.greetings-modal {
+  width: min(100%, 650px);
+  max-height: 90vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 30px;
+  scrollbar-width: thin;
+  scrollbar-color: #d9ba70 #123b2d;
+}
+
+.greetings-modal h2 {
+  color: #f7e9cc;
+  font-size: 26px;
+  margin: 0 0 16px;
+}
+
+.greetings-section {
+  width: 100%;
+}
+
+.greetings-intro {
+  color: #bdcfc4;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+/* Мэндчилгээ бичих хэсэг */
+
+.greeting-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  padding: 20px;
+  background: #ffffff06;
+  border: 1px solid #d9ba7035;
+  border-radius: 18px;
+}
+
+.greeting-form label {
+  color: #e9cf8d;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.greeting-form textarea {
+  width: 100%;
+  min-height: 130px;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 16px;
+  border: 1px solid #d9ba7050;
+  border-radius: 12px;
+  background: #ffffff08;
+  color: #fff8e7;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.greeting-form textarea:focus {
+  border-color: #e9cf8d;
+  box-shadow: 0 0 15px #e9cf8d15;
+}
+
+.greeting-form textarea::placeholder {
+  color: #a3b8ae;
+}
+
+.character-count {
+  color: #a3b8ae;
+  font-size: 12px;
+  text-align: right;
+}
+
+.modal .publish-button {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(
+    135deg,
+    #f5dda1,
+    #d1ac60
+  );
+  color: #123b2d;
+  font-weight: 700;
+  border: none;
+  border-radius: 30px;
+  transition: 0.2s;
+}
+
+.modal .publish-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.greetings-modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Амжилттай нийтэлсэн мэдээлэл */
+
+.success-message {
+  color: #b5e8b9;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #b5e8b910;
+}
+
+/* Мэндчилгээний жагсаалтын гарчиг */
+
+.greetings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 16px;
+}
+
+.greetings-heading h3 {
+  color: #e6c985;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.modal .refresh-button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 23px;
+  display: grid;
+  place-items: center;
+}
+
+/* Мэндчилгээ байхгүй үед */
+
+.empty-message {
+  color: #bdcfc4;
+  padding: 20px;
+}
+
+.empty-greetings {
+  padding: 35px 15px;
+  border: 1px dashed #d9ba7050;
+  border-radius: 18px;
+  background: #ffffff03;
+}
+
+.empty-greetings span {
+  font-size: 45px;
+}
+
+.empty-greetings h3 {
+  color: #e6c985;
+  font-size: 17px;
+}
+
+.empty-greetings p {
+  color: #a3b8ae;
+  font-size: 14px;
+}
+
+/* Нийтлэгдсэн мэндчилгээ */
+
+.greeting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.greeting-card {
+  text-align: left;
+  padding: 20px;
+  border: 1px solid #d9ba7035;
+  border-radius: 18px;
+  background: #ffffff06;
+}
+
+.greeting-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.greeting-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #f5dda1,
+    #bd9347
+  );
+  color: #123b2d;
+  font-size: 20px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.greeting-author {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.greeting-author strong {
+  color: #e6c985;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.greeting-author span {
+  color: #a3b8ae;
+  font-size: 11px;
+}
+
+.greeting-content {
+  color: #f7e9cc;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 20px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.greeting-actions {
+  display: flex;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #d9ba7025;
+}
+
+/* Зүрх дарах товч */
+
+.modal .reaction-button {
+  padding: 7px 15px;
+  font-size: 15px;
+  border: 1px solid #d9ba7050;
+  border-radius: 25px;
+  background: #ffffff05;
+  color: #f7e9cc;
+  transition: 0.2s;
+}
+
+.modal .reaction-button:hover:not(:disabled) {
+  transform: scale(1.07);
+  border-color: #e9cf8d;
+}
+
+.modal .reaction-button.liked {
+  background: #ff668815;
+  border-color: #ff668870;
+  color: #ffb6c5;
+}
+
+/* Өөрийн мэндчилгээг устгах */
+
+.modal .delete-button {
+  border: none;
+  padding: 6px 8px;
+  color: #e6a6a6;
+  font-size: 12px;
+  background: transparent;
+}
+
+.modal .delete-button:hover {
+  color: #ff7777;
+}
+
+/* Хаах товч */
+
+.modal .greetings-close {
+  width: 100%;
+  margin-top: 25px;
+  padding: 12px 20px;
+}
+
+/* Утасны дэлгэц */
+
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal.greetings-modal {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 15px;
+    max-height: 90dvh;
+  }
+
+  .greetings-modal h2 {
+    font-size: 21px;
+  }
+
+  .greeting-form {
+    padding: 14px;
+  }
+
+  .greeting-card {
+    padding: 15px;
+  }
+
+  .greetings-heading h3 {
+    font-size: 19px;
+  }
+
+  .greeting-content {
+    font-size: 14px;
+  }
+
+  .greeting-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+}
