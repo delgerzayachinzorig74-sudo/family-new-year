@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback } from 'react'
 import { supabase } from './supabase'
 import './PrivateLetters.css'
@@ -21,6 +20,7 @@ export default function PrivateLetters({ userId, onClose }) {
   const [letters, setLetters] = useState([])
   const [recipientId, setRecipientId] = useState('')
   const [message, setMessage] = useState('')
+  const [isAnonymous, setIsAnonymous] = useState(false)
   const [tab, setTab] = useState('inbox')
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -41,12 +41,9 @@ export default function PrivateLetters({ userId, onClose }) {
 
       if (profileError) throw profileError
 
+      // Илгээгчийн мэдээллийг хамгаалсан функц
       const { data, error: letterError } =
-        await supabase
-          .from('private_letters')
-          .select('id, sender_id, recipient_id, message, created_at')
-          .or(`sender_id.eq.${userId},recipient_id.eq.${userId}`)
-          .order('created_at', { ascending: false })
+        await supabase.rpc('get_my_private_letters')
 
       if (letterError) throw letterError
 
@@ -93,14 +90,21 @@ export default function PrivateLetters({ userId, onClose }) {
         .insert({
           sender_id: userId,
           recipient_id: recipientId,
-          message: text
+          message: text,
+          is_anonymous: isAnonymous
         })
 
       if (error) throw error
 
+      setSuccess(
+        isAnonymous
+          ? 'Нэргүй захидал амжилттай илгээгдлээ! ♡'
+          : 'Нууц захидал амжилттай илгээгдлээ! ♡'
+      )
+
       setMessage('')
       setRecipientId('')
-      setSuccess('Нууц захидал амжилттай илгээгдлээ! ♡')
+      setIsAnonymous(false)
       setTab('sent')
 
       await loadLetters()
@@ -173,6 +177,7 @@ export default function PrivateLetters({ userId, onClose }) {
       <div className="letter-privacy">
         🔒 Захидлыг зөвхөн илгээгч болон
         хүлээн авагч гэр бүлийн гишүүн харах эрхтэй.
+        Хүсвэл нэрээ нууцлан илгээх боломжтой.
       </div>
 
       <form className="letter-form" onSubmit={handleSend}>
@@ -208,11 +213,36 @@ export default function PrivateLetters({ userId, onClose }) {
           onChange={e => setMessage(e.target.value)}
           maxLength={2000}
           rows={6}
+          disabled={busy}
           required
         />
 
         <div className="letter-character-count">
           {message.length} / 2000
+        </div>
+
+        {/* Нэр нууцлах сонголт */}
+        <div className={`letter-anonymous-option ${
+          isAnonymous ? 'selected' : ''
+        }`}>
+
+          <label className="letter-anonymous-label">
+            <input
+              type="checkbox"
+              checked={isAnonymous}
+              onChange={e => setIsAnonymous(e.target.checked)}
+              disabled={busy || loading}
+            />
+
+            <span>🎭 Нэрээ нууцалж илгээх</span>
+          </label>
+
+          <p>
+            {isAnonymous
+              ? 'Хүлээн авагчид таны нэр харагдахгүй.'
+              : 'Хүлээн авагч таны нэрийг харах болно.'}
+          </p>
+
         </div>
 
         <button
@@ -224,7 +254,9 @@ export default function PrivateLetters({ userId, onClose }) {
         >
           {busy
             ? 'Түр хүлээнэ үү...'
-            : 'Нууц захидал илгээх ♡'}
+            : isAnonymous
+              ? 'Нэргүй захидал илгээх ♡'
+              : 'Нууц захидал илгээх ♡'}
         </button>
 
       </form>
@@ -295,11 +327,16 @@ export default function PrivateLetters({ userId, onClose }) {
         <div className="letter-list">
 
           {visibleLetters.map(letter => {
-            const name = getName(
-              tab === 'inbox'
-                ? letter.sender_id
-                : letter.recipient_id
-            )
+            const anonymousInbox =
+              tab === 'inbox' && letter.is_anonymous
+
+            const name = anonymousInbox
+              ? 'Нууц илгээгч'
+              : getName(
+                  tab === 'inbox'
+                    ? letter.sender_id
+                    : letter.recipient_id
+                )
 
             return (
               <article className="letter-card" key={letter.id}>
@@ -307,7 +344,9 @@ export default function PrivateLetters({ userId, onClose }) {
                 <div className="letter-card-header">
 
                   <div className="letter-avatar">
-                    {name.charAt(0).toUpperCase()}
+                    {anonymousInbox
+                      ? '?'
+                      : name.charAt(0).toUpperCase()}
                   </div>
 
                   <div className="letter-author">
@@ -339,7 +378,11 @@ export default function PrivateLetters({ userId, onClose }) {
                 </p>
 
                 <div className="letter-seal">
-                  🔒 Нууц захидал
+                  {letter.is_anonymous
+                    ? tab === 'sent'
+                      ? '🎭 Нэрээ нууцлан илгээсэн'
+                      : '🎭 Нэргүй нууц захидал'
+                    : '🔒 Нууц захидал'}
                 </div>
 
               </article>
